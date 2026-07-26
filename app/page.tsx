@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BsArrowCounterclockwise, BsQuestionCircle, BsX } from "react-icons/bs";
+import { BsArrowClockwise, BsQuestionCircle, BsX } from "react-icons/bs";
+import Header from "./components/header";
 
 export default function Home() {
   const [formContent, setFormContent] = useState<string[]>([]);
@@ -9,6 +10,8 @@ export default function Home() {
   const [drawValue, setDrawValue] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [maxAlternatives, setMaxAlternatives] = useState(3);
+  const [countdown, setCountdown] = useState<number | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -32,10 +35,25 @@ export default function Home() {
       const drawLength = formContent.length;
       const randomNumber = Math.floor(Math.random() * drawLength);
       const draw = formContent[randomNumber];
-      setDrawValue(draw);
 
-      setFormContent([]);
+      setDrawValue("");
       setErrorMessage("");
+      setFormContent([]);
+
+      setTimeout(() => {
+        setCountdown(3);
+        setTimeout(() => {
+          setCountdown(2);
+          setTimeout(() => {
+            setCountdown(1);
+            setTimeout(() => {
+              setCountdown(null);
+              setDrawValue(draw);
+              setFormContent([]);
+            }, 700);
+          }, 700);
+        }, 700);
+      }, 100);
     } else setErrorMessage("Add alternatives to draw");
   };
 
@@ -47,10 +65,17 @@ export default function Home() {
     setFormContent([]);
     setErrorMessage("");
     setDrawValue("");
+    setCountdown(null);
   };
 
   return (
     <div className="homeWrapper">
+      <Header
+        showSettings={showSettings}
+        setShowSettings={setShowSettings}
+        maxAlternatives={maxAlternatives}
+        setMaxAlternatives={setMaxAlternatives}
+      />
       <main className="home">
         <div className="homeTop flex justify-center pt-16">
           <h1 className="text-3xl">Lucky draw</h1>
@@ -64,6 +89,7 @@ export default function Home() {
               className="border rounded-sm px-2"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
+              maxLength={30}
             />
             <button
               type="submit"
@@ -80,7 +106,7 @@ export default function Home() {
             className="text-l border border-red-700 rounded-sm  bg-red-500 text-white hover:bg-red-600 cursor-pointer py-1 px-2 flex items-center gap-1.5"
           >
             Reset
-            <BsArrowCounterclockwise />
+            <BsArrowClockwise className="hover:animate-spin" />
           </button>
           <button
             onClick={handleDraw}
@@ -92,9 +118,16 @@ export default function Home() {
         </div>
 
         <div className="drawDiv">
-          {drawValue !== "" && (
+          {countdown !== null && (
+            <div className="countdownBox flex justify-center mt-16">
+              <p className="countdown flex justify-center items-center shadow-md bg-slate-50 border border-slate-500 outline-2 outline-offset-2 outline-slate-600 rounded-sm text-4xl font-bold p-4 mx-2 my-2 w-1/2 md:w-1/3 animate-pulse">
+                {countdown}
+              </p>
+            </div>
+          )}
+          {drawValue !== "" && countdown === null && (
             <div className="drawValueBox flex justify-center mt-16">
-              <p className="DrawValue animate-bounce flex justify-center items-center shadow-md bg-slate-50 border border-slate-500 outline-2 outline-offset-2 outline-slate-600 rounded-sm  text-xl p-2 mx-2 my-2 w-1/2">
+              <p className="DrawValue animate-bounce   flex justify-center items-center shadow-md bg-slate-50 border border-slate-500 outline-2 outline-offset-2 outline-slate-600 rounded-sm  text-xl p-2 mx-2 my-2 w-1/2 md:w-1/3">
                 {drawValue}
               </p>
             </div>
@@ -121,7 +154,7 @@ export default function Home() {
           {formContent.map((item, index) => (
             <div
               key={index}
-              className="drawBox flex justify-center items-center shadow-md bg-slate-50 border border-slate-500 outline-2 outline-offset-2 outline-slate-600 rounded-sm p-3 mt-4  md:text-xl md:p-2 md:mx-2 md:my-2 md:h-28 "
+              className="drawBox flex justify-center items-center shadow-md bg-slate-50 border border-slate-500 outline-2 outline-offset-2 outline-slate-600 rounded-sm p-3 mt-4  md:text-xl md:p-2 md:mx-2 md:my-2 md:h-28 overflow-hidden"
             >
               <p>{item}</p>
             </div>
