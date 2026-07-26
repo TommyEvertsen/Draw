@@ -25,8 +25,8 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.happyText {
-  font-family: "Fontdiner Swanky", serif;
+.fontdiner-swanky-regular {
+  font-family: var(--font-fontdiner-swanky), serif;
   font-weight: 400;
   font-style: normal;
 }

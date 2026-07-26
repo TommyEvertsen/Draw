@@ -1,13 +1,9 @@
 "use client";
 
-<style>
-  @import
-  url('https://fonts.googleapis.com/css2?family=Allura&family=Carattere&family=Fontdiner+Swanky&family=Hurricane&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Parisienne&display=swap');
-</style>;
-
 import { useState } from "react";
 import { BsArrowClockwise, BsQuestionCircle, BsX } from "react-icons/bs";
 import Header from "./components/header";
+import "@/app/globals.css";
 
 export default function Home() {
   const [formContent, setFormContent] = useState<string[]>([]);
@@ -82,7 +78,7 @@ export default function Home() {
       />
       <main className="home">
         <div className="homeTop flex justify-center pt-16">
-          <h1 className="text-3xl happyText">Lucky draw</h1>
+          <h1 className="text-3xl fontdiner-swanky-regular">Lucky draw</h1>
         </div>
 
         <div className="draws flex justify-center mt-16 gap-2">
