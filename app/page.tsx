@@ -1,5 +1,10 @@
 "use client";
 
+<style>
+  @import
+  url('https://fonts.googleapis.com/css2?family=Allura&family=Carattere&family=Fontdiner+Swanky&family=Hurricane&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Parisienne&display=swap');
+</style>;
+
 import { useState } from "react";
 import { BsArrowClockwise, BsQuestionCircle, BsX } from "react-icons/bs";
 import Header from "./components/header";
@@ -49,7 +54,6 @@ export default function Home() {
             setTimeout(() => {
               setCountdown(null);
               setDrawValue(draw);
-              setFormContent([]);
             }, 700);
           }, 700);
         }, 700);
@@ -78,7 +82,7 @@ export default function Home() {
       />
       <main className="home">
         <div className="homeTop flex justify-center pt-16">
-          <h1 className="text-3xl">Lucky draw</h1>
+          <h1 className="text-3xl happyText">Lucky draw</h1>
         </div>
 
         <div className="draws flex justify-center mt-16 gap-2">
@@ -110,7 +114,7 @@ export default function Home() {
           </button>
           <button
             onClick={handleDraw}
-            className="text-l border border-blue-700 rounded-sm  bg-blue-500 text-white hover:bg-blue-600 cursor-pointer py-1 px-2 flex items-center gap-1.5"
+            className="text-l  border border-blue-700 rounded-sm  bg-blue-500 text-white hover:bg-blue-600 cursor-pointer py-1 px-2 flex items-center gap-1.5"
           >
             Draw
             <BsQuestionCircle />
