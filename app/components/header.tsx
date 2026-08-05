@@ -1,6 +1,7 @@
 "use client";
 
 import { BsGearFill } from "react-icons/bs";
+import Install from "./install";
 
 interface HeaderProps {
   showSettings: boolean;
@@ -44,6 +45,7 @@ const Header = ({
                 </button>
               ))}
             </div>
+            <Install />
           </div>
         </div>
       )}
