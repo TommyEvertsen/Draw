@@ -76,7 +76,6 @@ export default function Install() {
   return (
     <div className="">
       <div className="">
-        <p>test</p>
         {deferredPrompt && (
           <button
             type="button"
@@ -88,11 +87,7 @@ export default function Install() {
           </button>
         )}
 
-        {isIOS && (
-          <p className="mt-2 text-sm">
-            On iOS, tap Share ⎋ and choose <strong>Add to Home Screen</strong>.
-          </p>
-        )}
+        {isIOS && <p className="mt-2 text-sm"></p>}
 
         {!deferredPrompt && !isIOS && <p className="mt-2 text-sm"></p>}
       </div>

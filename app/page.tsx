@@ -13,6 +13,7 @@ export default function Home() {
   const [maxAlternatives, setMaxAlternatives] = useState(3);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [showSettings, setShowSettings] = useState(false);
+  const [showInfo, setShowInfo] = useState(false);
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -75,6 +76,8 @@ export default function Home() {
         setShowSettings={setShowSettings}
         maxAlternatives={maxAlternatives}
         setMaxAlternatives={setMaxAlternatives}
+        showInfo={showInfo}
+        setShowInfo={setShowInfo}
       />
       <main className="home">
         <div className="homeTop flex justify-center pt-16">
