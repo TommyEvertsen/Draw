@@ -70,7 +70,7 @@ export default function Home() {
   };
 
   return (
-    <div className="homeWrapper">
+    <div className="homeWrapper min-h-screen bg-linear-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-100">
       <Header
         showSettings={showSettings}
         setShowSettings={setShowSettings}
@@ -79,41 +79,46 @@ export default function Home() {
         showInfo={showInfo}
         setShowInfo={setShowInfo}
       />
-      <main className="home">
-        <div className="homeTop flex justify-center pt-16">
-          <h1 className="text-3xl fontdiner-swanky-regular">Lucky draw</h1>
+      <main className="home relative mx-auto max-w-6xl px-4 pb-16 pt-10 md:px-6">
+        <div className="homeTop flex justify-center pt-8 md:pt-12">
+          <h1 className="fontdiner-swanky-regular text-5xl tracking-wide text-white drop-shadow-sm md:text-6xl">
+            Lucky draw
+          </h1>
         </div>
 
-        <div className="draws flex justify-center mt-16 gap-2">
-          <form onSubmit={handleSubmit} className="flex gap-2">
+        <div className="draws mx-auto mt-12 max-w-3xl rounded-2xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-sm md:mt-14 md:p-6">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-3 sm:flex-row sm:items-center"
+          >
             <input
               type="text"
               placeholder="Add alternative"
-              className="border rounded-sm px-2"
+              className="w-full rounded-xl border border-white/20 bg-slate-900/40 px-4 py-2.5 text-slate-100 placeholder:text-slate-400 outline-none transition focus:border-indigo-300 focus:ring-2 focus:ring-indigo-400/35"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               maxLength={30}
             />
             <button
               type="submit"
-              className="border rounded-sm px-3 py-1 bg-slate-600 text-white hover:bg-slate-700 cursor-pointer"
+              className="cursor-pointer rounded-xl border border-indigo-400/30 bg-indigo-500 px-5 py-2.5 font-semibold text-white shadow-lg shadow-indigo-900/35 transition hover:-translate-y-0.5 hover:bg-indigo-400 active:translate-y-0"
             >
               Add
             </button>
           </form>
         </div>
 
-        <div className="draw flex justify-center gap-2 mt-8">
+        <div className="draw mt-7 flex justify-center gap-3">
           <button
             onClick={reset}
-            className="text-l border border-red-700 rounded-sm  bg-red-500 text-white hover:bg-red-600 cursor-pointer py-1 px-2 flex items-center gap-1.5"
+            className="text-l flex cursor-pointer items-center gap-2 rounded-xl border border-rose-400/35 bg-rose-500/90 px-4 py-2 text-white shadow-md shadow-rose-950/40 transition hover:-translate-y-0.5 hover:bg-rose-400"
           >
             Reset
             <BsArrowClockwise className="hover:animate-spin" />
           </button>
           <button
             onClick={handleDraw}
-            className="text-l  border border-blue-700 rounded-sm  bg-blue-500 text-white hover:bg-blue-600 cursor-pointer py-1 px-2 flex items-center gap-1.5"
+            className="text-l flex cursor-pointer items-center gap-2 rounded-xl border border-cyan-300/35 bg-cyan-500 px-5 py-2 text-white shadow-md shadow-cyan-950/40 transition hover:-translate-y-0.5 hover:bg-cyan-400"
           >
             Draw
             <BsQuestionCircle />
@@ -122,24 +127,24 @@ export default function Home() {
 
         <div className="drawDiv">
           {countdown !== null && (
-            <div className="countdownBox flex justify-center mt-16">
-              <p className="countdown flex justify-center items-center shadow-md bg-slate-50 border border-slate-500 outline-2 outline-offset-2 outline-slate-600 rounded-sm text-4xl font-bold p-4 mx-2 my-2 w-1/2 md:w-1/3 animate-pulse">
+            <div className="countdownBox mt-12 flex justify-center md:mt-14">
+              <p className="countdown animate-pulse rounded-2xl border border-white/20 bg-white/15 px-8 py-6 text-center text-6xl font-bold text-white shadow-2xl shadow-black/30 backdrop-blur-sm md:w-1/3">
                 {countdown}
               </p>
             </div>
           )}
           {drawValue !== "" && countdown === null && (
-            <div className="drawValueBox flex justify-center mt-16">
-              <p className="DrawValue animate-bounce   flex justify-center items-center shadow-md bg-slate-50 border border-slate-500 outline-2 outline-offset-2 outline-slate-600 rounded-sm  text-xl p-2 mx-2 my-2 w-1/2 md:w-1/3">
+            <div className="drawValueBox mt-12 flex justify-center md:mt-14">
+              <p className="DrawValue animate-bounce rounded-2xl border border-emerald-200/40 bg-emerald-400/25 px-6 py-4 text-center text-2xl font-semibold text-emerald-100 shadow-2xl shadow-emerald-950/40 backdrop-blur-sm md:w-1/3">
                 {drawValue}
               </p>
             </div>
           )}
         </div>
 
-        <div className="errorDiv absolute z-99 top-10 right-0">
+        <div className="errorDiv absolute right-2 top-3 z-50 md:right-0">
           {errorMessage !== "" && (
-            <div className="errorBox text-xl border-2 p-2  rounded-bl-sm border-red-500 bg-red-400 text-white">
+            <div className="errorBox max-w-xs rounded-xl border border-rose-300/40 bg-rose-500/90 p-3 text-sm text-white shadow-xl shadow-black/25 backdrop-blur-sm md:max-w-sm md:text-base">
               <div className="errorBoxTop flex justify-end items-center">
                 <BsX
                   className="hover:text-slate-400 cursor-pointer "
@@ -153,11 +158,11 @@ export default function Home() {
           )}
         </div>
 
-        <div className="formContent mt-16 px-8 md:grid md:grid-cols-4 ">
+        <div className="formContent mt-12 grid gap-4 px-2 md:mt-14 md:grid-cols-2 md:px-0 lg:grid-cols-4">
           {formContent.map((item, index) => (
             <div
               key={index}
-              className="drawBox flex justify-center items-center shadow-md bg-slate-50 border border-slate-500 outline-2 outline-offset-2 outline-slate-600 rounded-sm p-3 mt-4  md:text-xl md:p-2 md:mx-2 md:my-2 md:h-28 overflow-hidden"
+              className="drawBox flex min-h-16 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-4 text-center text-base text-slate-100 shadow-lg shadow-black/20 backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/15 md:min-h-28 md:text-lg"
             >
               <p>{item}</p>
             </div>

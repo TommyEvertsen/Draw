@@ -74,23 +74,21 @@ export default function Install() {
   }
 
   return (
-    <div className="">
-      <div className="">
-        {deferredPrompt && (
-          <button
-            type="button"
-            className="border rounded-sm bg-slate-300 text-slate-700 hover:bg-slate-400  py-1 px-2 flex items-center gap-1.5  cursor-pointer"
-            onClick={installApp}
-          >
-            Install app
-            <BsDownload />
-          </button>
-        )}
+    <>
+      {deferredPrompt && (
+        <button
+          type="button"
+          className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-300/30 bg-emerald-500/90 px-3 py-1.5 text-sm font-medium text-white shadow-md shadow-emerald-950/40 transition hover:-translate-y-0.5 hover:bg-emerald-400"
+          onClick={installApp}
+        >
+          Install app
+          <BsDownload />
+        </button>
+      )}
 
-        {isIOS && <p className="mt-2 text-sm"></p>}
+      {isIOS && <p className="mt-2 text-sm"></p>}
 
-        {!deferredPrompt && !isIOS && <p className="mt-2 text-sm"></p>}
-      </div>
-    </div>
+      {!deferredPrompt && !isIOS && <p className="mt-2 text-sm"></p>}
+    </>
   );
 }
