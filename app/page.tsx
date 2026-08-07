@@ -81,12 +81,12 @@ export default function Home() {
       />
       <main className="home relative mx-auto max-w-6xl px-4 pb-16 pt-10 md:px-6">
         <div className="homeTop flex justify-center pt-8 md:pt-12">
-          <h1 className="fontdiner-swanky-regular text-5xl tracking-wide text-white drop-shadow-sm md:text-6xl">
+          <h1 className="fontdiner-swanky-regular text-4xl tracking-wide text-white drop-shadow-sm md:text-4xl">
             Lucky draw
           </h1>
         </div>
 
-        <div className="draws mx-auto mt-12 max-w-3xl rounded-2xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-sm md:mt-14 md:p-6">
+        <div className="draws mx-auto mt-12 max-w-3xl md:max-w-124 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-sm md:mt-14 md:p-6">
           <form
             onSubmit={handleSubmit}
             className="flex flex-col gap-3 sm:flex-row sm:items-center"
