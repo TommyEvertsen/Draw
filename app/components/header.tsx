@@ -67,7 +67,9 @@ const Header = ({
                 <p>
                   On desktop, use the install icon in your browser address bar.
                 </p>
-                <p>On iOS, tap share and choose Add to Home Screen.</p>
+                <p className="mt-1">
+                  On iOS, tap share and choose Add to Home Screen.
+                </p>
               </div>
             </div>
             <p className="text-sm mt-2">
