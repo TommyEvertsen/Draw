@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { BsArrowClockwise, BsQuestionCircle, BsX } from "react-icons/bs";
+import {
+  BsArrowClockwise,
+  BsQuestionCircle,
+  BsX,
+  BsArrowRepeat,
+} from "react-icons/bs";
 import Header from "./components/header";
 import "@/app/globals.css";
 
 export default function Home() {
   const [formContent, setFormContent] = useState<string[]>([]);
+  const [lastFormContent, setlastFormContent] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [drawValue, setDrawValue] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -14,6 +20,7 @@ export default function Home() {
   const [countdown, setCountdown] = useState<number | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
+  const [drawing, setDrawing] = useState(false);
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,6 +45,7 @@ export default function Home() {
       const randomNumber = Math.floor(Math.random() * drawLength);
       const draw = formContent[randomNumber];
 
+      setDrawing(true);
       setDrawValue("");
       setErrorMessage("");
       setFormContent([]);
@@ -51,6 +59,8 @@ export default function Home() {
             setTimeout(() => {
               setCountdown(null);
               setDrawValue(draw);
+              setlastFormContent([...formContent]);
+              setDrawing(false);
             }, 700);
           }, 700);
         }, 700);
@@ -64,9 +74,17 @@ export default function Home() {
 
   const reset = () => {
     setFormContent([]);
+    setlastFormContent([]);
     setErrorMessage("");
     setDrawValue("");
     setCountdown(null);
+  };
+
+  const redoDraw = () => {
+    setDrawValue("");
+    setFormContent([...lastFormContent]);
+
+    console.log(formContent);
   };
 
   return (
@@ -86,7 +104,7 @@ export default function Home() {
           </h1>
         </div>
 
-        <div className="draws mx-auto mt-12 max-w-3xl md:max-w-124 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-sm md:mt-14 md:p-6">
+        <div className="draws mt-12 mx-auto max-w-3xl md:max-w-124 rounded-2xl border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-sm md:mt-14 md:p-6">
           <form
             onSubmit={handleSubmit}
             className="flex flex-col gap-3 sm:flex-row sm:items-center"
@@ -108,22 +126,35 @@ export default function Home() {
           </form>
         </div>
 
-        <div className="draw mt-7 flex justify-center gap-3">
-          <button
-            onClick={reset}
-            className="text-l flex cursor-pointer items-center gap-2 rounded-xl border border-rose-400/35 bg-rose-500/90 px-4 py-2 text-white shadow-md shadow-rose-950/40 transition hover:-translate-y-0.5 hover:bg-rose-400"
-          >
-            Reset
-            <BsArrowClockwise className="hover:animate-spin" />
-          </button>
-          <button
-            onClick={handleDraw}
-            className="text-l flex cursor-pointer items-center gap-2 rounded-xl border border-cyan-300/35 bg-cyan-500 px-5 py-2 text-white shadow-md shadow-cyan-950/40 transition hover:-translate-y-0.5 hover:bg-cyan-400"
-          >
-            Draw
-            <BsQuestionCircle />
-          </button>
-        </div>
+        {!drawing && (
+          <div className="draw mt-7 flex justify-center gap-3 ">
+            <button
+              onClick={reset}
+              className="text-l flex cursor-pointer items-center gap-2 rounded-xl border border-rose-400/35 bg-rose-500/90 px-4 py-2 text-white shadow-md shadow-rose-950/40 transition hover:-translate-y-0.5 hover:bg-rose-400"
+            >
+              Reset
+              <BsArrowClockwise className="hover:animate-spin" />
+            </button>
+
+            {lastFormContent.length > 0 && (
+              <button
+                onClick={redoDraw}
+                className="text-l flex cursor-pointer items-center gap-2 rounded-xl border border-amber-400/35 bg-amber-500/90 px-4 py-2 text-white shadow-md shadow-rose-950/40 transition hover:-translate-y-0.5 hover:bg-amber-400"
+              >
+                Restore
+                <BsArrowRepeat className="hover:animate-spin" />
+              </button>
+            )}
+
+            <button
+              onClick={handleDraw}
+              className="text-l flex cursor-pointer items-center gap-2 rounded-xl border border-cyan-300/35 bg-cyan-500 px-5 py-2 text-white shadow-md shadow-cyan-950/40 transition hover:-translate-y-0.5 hover:bg-cyan-400"
+            >
+              Draw
+              <BsQuestionCircle />
+            </button>
+          </div>
+        )}
 
         <div className="drawDiv">
           {countdown !== null && (
